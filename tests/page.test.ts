@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
 
 import { describe, expect, test } from 'vite-plus/test';
@@ -93,6 +95,11 @@ function resolveStatus(file: string): string {
   return page.el('resolve-status').innerHTML;
 }
 
+const uiTokensCss = readFileSync(
+  createRequire(import.meta.url).resolve('@k8ordo/ui/tokens.css'),
+  'utf8',
+);
+
 const catalog: RuleMeta[] = [
   {
     id: 'promise/no-new-statics',
@@ -125,6 +132,11 @@ function ruleRow(lint: LintNode, id: string, file = ''): string {
 }
 
 describe('page', () => {
+  test('the page embeds the published ui token stylesheet unchanged', () => {
+    const html = buildHtml(buildInspectorData({}, '/p/vite.config.ts'));
+    expect(html).toContain(`<style>${uiTokensCss}`);
+  });
+
   test('a config string that closes the script tag stays inside the view-model', () => {
     const page = open({ staged: { '*.ts': 'echo </script><b>' } });
     expect(page.data.staged).toStrictEqual({ '*.ts': 'echo </script><b>' });

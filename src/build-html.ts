@@ -1,6 +1,7 @@
 import { serializeInspectorData } from './model.ts';
 import type { InspectorData } from './model.ts';
 import { compareRules, resolveForFile } from './resolve-file.ts';
+import { uiTokensCss } from './ui-tokens.generated.ts';
 
 function escapeHtml(s: string): string {
   return s
@@ -844,7 +845,7 @@ export function buildHtml(data: InspectorData): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vite+ Inspector</title>
   <script>(function(){try{var t=localStorage.getItem('vpi-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <style>${styles()}</style>
+  <style>${uiTokensCss}${styles()}</style>
 </head>
 <body>
   <nav id="sidebar">

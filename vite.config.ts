@@ -1,5 +1,21 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
 import { fmt, test, typescript } from '@k8o/oxc-config';
 import { defineConfig } from 'vite-plus';
+
+// vp pack inlines no stylesheet (neither `?raw` nor `with { type: 'text' }`),
+// and the tests run the sources with plain node, where a `define` has no
+// value. So the stylesheet is copied into a module here: every vp command
+// loads this file before it packs, tests or type-checks.
+const uiTokensCss = readFileSync(
+  createRequire(import.meta.url).resolve('@k8ordo/ui/tokens.css'),
+  'utf8',
+);
+writeFileSync(
+  new URL('src/ui-tokens.generated.ts', import.meta.url),
+  `export const uiTokensCss = ${JSON.stringify(uiTokensCss)};\n`,
+);
 
 export default defineConfig({
   fmt: {
