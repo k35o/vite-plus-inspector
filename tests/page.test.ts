@@ -137,6 +137,25 @@ describe('page', () => {
     expect(html).toContain(`<style>${uiTokensCss}`);
   });
 
+  test('every variable the page reads is declared by the ui tokens or the page itself', () => {
+    const html = buildHtml(
+      buildInspectorData({ lint: {} }, '/p/vite.config.ts'),
+    );
+    const sheet = html.slice(
+      html.indexOf('<style>') + '<style>'.length,
+      html.indexOf('</style>'),
+    );
+    const declared = new Set(
+      [...sheet.matchAll(/(?<name>--[\w-]+)\s*:/gu)].map(
+        (match) => match.groups?.name,
+      ),
+    );
+    const used = [...html.matchAll(/var\((?<name>--[\w-]+)/gu)].map(
+      (match) => match.groups?.name,
+    );
+    expect(used.filter((name) => !declared.has(name))).toStrictEqual([]);
+  });
+
   test('a config string that closes the script tag stays inside the view-model', () => {
     const page = open({ staged: { '*.ts': 'echo </script><b>' } });
     expect(page.data.staged).toStrictEqual({ '*.ts': 'echo </script><b>' });
@@ -171,7 +190,7 @@ describe('page', () => {
 
   test('a run block without tasks says so in the overview', () => {
     expect(section({ run: {} }, 'overview')).toContain(
-      '<div class="overview-value" style="color:var(--text)">0 tasks</div>',
+      '<div class="overview-value" style="color:var(--color-fg-base)">0 tasks</div>',
     );
   });
 
@@ -218,7 +237,7 @@ describe('page', () => {
         'lint',
       ),
     ).toContain(
-      '<div class="card-header">Overrides <span class="nav-badge">1</span></div><div style="padding:10px 14px;border-bottom:1px solid var(--border)"><div><span class="tag">**/*.test.ts</span></div><div class="text-small text-muted" style="margin-top:4px">1 rule override · inherited from <span class="tag">test</span></div></div>',
+      '<div class="card-header">Overrides <span class="nav-badge">1</span></div><div style="padding:10px 14px;border-bottom:1px solid var(--color-border-mute)"><div><span class="tag">**/*.test.ts</span></div><div class="text-small text-muted" style="margin-top:4px">1 rule override · inherited from <span class="tag">test</span></div></div>',
     );
   });
 
@@ -267,7 +286,7 @@ describe('page', () => {
 
   test('a test project given as a glob is listed', () => {
     expect(section({ test: { projects: ['packages/*'] } }, 'test')).toContain(
-      '<div class="card-header">Projects</div><div style="padding:10px 14px;border-bottom:1px solid var(--border)"><div class="mono">packages/*</div></div></div>',
+      '<div class="card-header">Projects</div><div style="padding:10px 14px;border-bottom:1px solid var(--color-border-mute)"><div class="mono">packages/*</div></div></div>',
     );
   });
 
