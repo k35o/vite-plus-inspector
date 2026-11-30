@@ -195,6 +195,9 @@ importers:
       '@k8o/oxc-config':
         specifier: 1.1.0
         version: 1.1.0(vite-plus@1.7.0(@types/node@26.6.6)(@vitest/ui@5.1.0)(jiti@2.7.0)(typescript@7.0.2))
+      '@k8ordo/ui':
+        specifier: 4.0.0
+        version: 4.0.0(typescript@7.0.2)
       '@types/node':
         specifier: 26.6.6
         version: 26.6.6
@@ -243,6 +246,32 @@ packages:
       '@k8o/html-nest':
         optional: true
       oxlint-tailwindcss:
+        optional: true
+
+  '@k8ordo/ui@4.0.0':
+    resolution: {integrity: sha512-InMyeIYiy3pu2fKNi17jjXlEyNyDuRv5UOjpdIYIVLy0Dw24Ab4kr1op8HhEZbbnhBctpWPj7WaFrN7PaiAKyA==}
+    peerDependencies:
+      '@k8ordo/i18n': ^4.0.0
+      '@types/react': '>=19.3.0'
+      '@types/react-dom': '>=19.3.0'
+      react: '>=19.3.0'
+      react-dom: '>=19.3.0'
+      shiki: '>=4.6.0'
+      streamdown: '>=2.5.0'
+      typescript: '>=7.0.0'
+      zod: ^4.6.6
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+      shiki:
+        optional: true
+      streamdown:
+        optional: true
+      typescript:
+        optional: true
+      zod:
         optional: true
 
   '@oxc-project/runtime@0.159.0':
@@ -951,6 +980,10 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
+  clsx@2.1.1:
+    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
+    engines: {node: '>=6'}
+
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
@@ -1150,6 +1183,9 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
+  server-only@0.0.1:
+    resolution: {integrity: sha512-qepMx2JxAa5jjfzxG79yPPq+8BuFToHd1hm7kI+Z4zAq1ftQiP7HcxMhDDItrbtwVeLg/cY2JnKnrcFkmiswNA==}
+
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
@@ -1308,6 +1344,13 @@ snapshots:
   '@k8o/oxc-config@1.1.0(vite-plus@1.7.0(@types/node@26.6.6)(@vitest/ui@5.1.0)(jiti@2.7.0)(typescript@7.0.2))':
     dependencies:
       vite-plus: 1.7.0(@types/node@26.6.6)(@vitest/ui@5.1.0)(jiti@2.7.0)(typescript@7.0.2)
+
+  '@k8ordo/ui@4.0.0(typescript@7.0.2)':
+    dependencies:
+      clsx: 2.1.1
+      server-only: 0.0.1
+    optionalDependencies:
+      typescript: 7.0.2
 
   '@oxc-project/runtime@0.159.0': {}
 
@@ -1710,6 +1753,8 @@ snapshots:
 
   chai@6.3.0: {}
 
+  clsx@2.1.1: {}
+
   convert-source-map@2.0.0: {}
 
   dequal@2.0.3: {}
@@ -1871,6 +1916,8 @@ snapshots:
       react-is: 17.0.2
 
   react-is@17.0.2: {}
+
+  server-only@0.0.1: {}
 
   sirv@3.0.2:
     dependencies:
