@@ -19,3 +19,7 @@ vite-plus-inspector@1.0.1:
   intents:
     - cac-7-1-0
     - node-26-13-1
+vite-plus-inspector@1.0.2:
+  dir: ""
+  intents:
+    - ui-tokens
