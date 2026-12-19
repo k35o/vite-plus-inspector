@@ -40,6 +40,7 @@
     "fmt": "vp fmt",
     "check": "vp check",
     "check:write": "vp check --fix",
+    "check:fast": "pnpm check && pnpm test",
     "prepublishOnly": "pnpm build",
     "prepare": "vp config"
   },
