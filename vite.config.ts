@@ -45,14 +45,16 @@ export default defineConfig({
       },
     ],
   },
-  pack: {
+  // A function, because vp pack reads a literal `pack` without running this
+  // file, and the module above would not be written.
+  pack: () => ({
     entry: { cli: 'src/cli.ts' },
     format: 'esm',
     dts: false,
     outDir: 'dist',
     platform: 'node',
     clean: true,
-  },
+  }),
   test: {
     include: ['tests/**/*.test.ts'],
   },
