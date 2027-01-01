@@ -196,8 +196,8 @@ importers:
         specifier: 1.1.1
         version: 1.1.1(vite-plus@1.12.0(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(typescript@7.0.2))
       '@k8ordo/ui':
-        specifier: 4.0.0
-        version: 4.0.0(typescript@7.0.2)
+        specifier: 5.4.0
+        version: 5.4.0(typescript@7.0.2)
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -248,10 +248,10 @@ packages:
       oxlint-tailwindcss:
         optional: true
 
-  '@k8ordo/ui@4.0.0':
-    resolution: {integrity: sha512-InMyeIYiy3pu2fKNi17jjXlEyNyDuRv5UOjpdIYIVLy0Dw24Ab4kr1op8HhEZbbnhBctpWPj7WaFrN7PaiAKyA==}
+  '@k8ordo/ui@5.4.0':
+    resolution: {integrity: sha512-mbmBByTW7xGJWi1XJx2dwE+rDwBnW11bU46YXbheVNTY9BOL7+q7+My/OiRS0TAX1n98EF2D/fH5ZnptvW5LNg==}
     peerDependencies:
-      '@k8ordo/i18n': ^4.0.0
+      '@k8ordo/i18n': ^5.4.0
       '@types/react': '>=19.3.0'
       '@types/react-dom': '>=19.3.0'
       react: '>=19.3.0'
@@ -261,6 +261,8 @@ packages:
       typescript: '>=7.0.0'
       zod: ^4.6.6
     peerDependenciesMeta:
+      '@k8ordo/i18n':
+        optional: true
       '@types/react':
         optional: true
       '@types/react-dom':
@@ -930,6 +932,11 @@ packages:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
 
+  baseline-browser-mapping@2.11.41:
+    resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
   cac@7.1.1:
     resolution: {integrity: sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw==}
     engines: {node: '>=20.19.0'}
@@ -1308,8 +1315,9 @@ snapshots:
     dependencies:
       vite-plus: 1.12.0(@types/node@26.6.11)(@vitest/ui@5.1.2)(jiti@2.7.0)(typescript@7.0.2)
 
-  '@k8ordo/ui@4.0.0(typescript@7.0.2)':
+  '@k8ordo/ui@5.4.0(typescript@7.0.2)':
     dependencies:
+      baseline-browser-mapping: 2.11.41
       clsx: 2.1.1
       server-only: 0.0.1
     optionalDependencies:
@@ -1694,6 +1702,8 @@ snapshots:
       dequal: 2.0.3
 
   assertion-error@2.0.1: {}
+
+  baseline-browser-mapping@2.11.41: {}
 
   cac@7.1.1: {}
 
